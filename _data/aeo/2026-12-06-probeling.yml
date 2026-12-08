@@ -1,0 +1,31 @@
+# AEO data for _posts/2026-12-06-probeling.md
+# 빌드 시 _plugins/aeo_data.rb 가 포스트 front matter 에 병합 (front matter 값이 있으면 그쪽 우선)
+keywords:
+- "probeling"
+- "uptime 모니터링"
+- "상태 모니터링"
+- "push 방식 에이전트"
+- "Raspberry Pi"
+- "IoT"
+- "UZ801"
+- "Podman"
+- "nginx 서브 패스"
+- "Telegram Bot"
+summary:
+- "probeling은 라즈베리파이 같은 SBC나 IoT 기기처럼 리소스가 작은 Linux 장비를 위한 상태 모니터링 도구로, Go 단일 바이너리가 서버와 에이전트 역할을 모두 수행합니다."
+- "에이전트는 서버로 보고하는 push 방식으로 동작하여 포트를 열지 않고 디스크에 쓰지 않으며, 서버에서 `probeling enroll`로 만든 명령 한 줄로 머신을 추가합니다."
+- "검사(HTTP, TCP, DNS, systemd)는 서버의 `server.yml`에서 관리하고, 데이터 디렉토리의 `.secret`에 `telegram_token`과 `telegram_chat_id`를 추가하면 텔레그램으로 알림을 받습니다."
+tested_on: "Podman 컨테이너(서버), nginx 리버스 프록시, UZ801 (Debian 13, Kernel 6.6.0-msm8916, aarch64), probeling v0.1.2"
+faq:
+- q: "probeling 에이전트는 포트를 열어야 하나요?"
+  a: "아닙니다. 에이전트가 서버로 보고하는 push 방식이므로 에이전트 쪽에는 포트를 열 필요가 없고, NAT 뒤에 있는 장비도 그대로 연결할 수 있습니다."
+- q: "probeling 에이전트의 메모리 사용량은 어느 정도인가요?"
+  a: "UZ801(aarch64, RAM 317MB)에서 확인한 에이전트의 VmRSS는 13696 kB로 약 13MB입니다."
+- q: "컨테이너로 실행하면 데이터 디렉토리에 permission denied 가 발생하는 이유는 무엇인가요?"
+  a: "컨테이너가 root가 아닌 65534 사용자로 실행되기 때문입니다. 호스트 디렉토리를 `chown 65534:65534`로 변경하고, SELinux가 활성화된 Podman 환경에서는 볼륨에 `:Z` 옵션을 추가합니다."
+- q: "관리자 비밀번호 설정이 거부되면 무엇을 확인해야 하나요?"
+  a: "관리자 비밀번호는 HTTPS 환경에서만 설정할 수 있습니다. 리버스 프록시 뒤에 구성한 경우 `server.yml`에 `https_proxy: true`를 설정한 뒤 `probeling passwd`를 실행합니다."
+- q: "에이전트가 실행할 검사는 어디에 설정하나요?"
+  a: "서버의 `server.yml`에서 `agents` 아래에 머신 이름으로 작성합니다. 에이전트는 다음 보고 시점에 검사 목록을 받아 자신의 위치에서 실행하므로, 서버에서 접근할 수 없는 내부망의 대상도 검사할 수 있습니다."
+- q: "텔레그램 알림이 설정되었는지 어떻게 확인하나요?"
+  a: "서버를 재시작한 뒤 시작 로그에 `alerts go to: telegram`이 출력되는지 확인합니다. 봇은 먼저 대화를 시작한 사용자에게만 메시지를 보낼 수 있으므로 봇에게 `/start`를 먼저 전송해야 합니다."
