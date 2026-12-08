@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-label="probeling - 소형 Linux 장비를 위한 상태 모니터링 도구">
+  <title>probeling - 소형 Linux 장비를 위한 상태 모니터링 도구</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="0.6" stop-color="#172036"/><stop offset="1" stop-color="#1e2a44"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22c55e"/><stop offset="0.5" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="240" fill="url(#bg)"/>
+  <rect width="1280" height="240" fill="url(#dots)"/>
+  <rect width="1280" height="4" fill="url(#accent)"/>
+
+  <g font-family="'SF Pro Display', 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+    <!-- 왼쪽: probeling 로고 -->
+    <g transform="translate(150 34) scale(5.2)">
+      <path d="M5 21h14M12 21V11" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="7" r="4" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+      <circle cx="19" cy="6" r="2" fill="#22c55e"/>
+    </g>
+
+    <!-- 상태 표시 -->
+    <g transform="translate(92 178)" font-size="15" font-weight="700">
+      <rect width="64" height="32" rx="16" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="32" y="21" text-anchor="middle" fill="#86efac">up</text>
+      <rect x="74" width="78" height="32" rx="16" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="113" y="21" text-anchor="middle" fill="#fca5a5">down</text>
+      <rect x="162" width="96" height="32" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="210" y="21" text-anchor="middle" fill="#fcd34d">unknown</text>
+    </g>
+  </g>
+
+  <!-- 구분선 -->
+  <rect x="432" y="56" width="2" height="128" rx="1" fill="#334155"/>
+
+  <!-- 오른쪽: 제목 -->
+  <g font-family="'SF Pro Display', 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+    <text x="476" y="98" font-size="50" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">probe<tspan fill="#86efac">ling</tspan></text>
+    <text x="478" y="144" font-size="26" font-weight="600" fill="#cbd5e1">소형 Linux 장비를 위한 상태 모니터링 도구</text>
+    <text x="478" y="184" font-size="18" font-weight="500" fill="#64748b">Go 단일 바이너리 · Agent push · Telegram 알림</text>
+  </g>
+</svg>
